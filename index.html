@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdullah Aftab Fragrances</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+  html {
+  scroll-behavior: smooth;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--ivory:#F8F7F5;--beige:#EAE5DE;--taupe:#B8AEA2;--charcoal:#222222;--gold:#C7A56A;--gold-light:#E8D5A3;--white:#FFFFFF;
+--font-script:'Dancing Script',cursive;--font-serif:'Cormorant Garamond',serif;--font-sans:'Montserrat',sans-serif;
+}
+body{font-family:var(--font-sans);background:var(--ivory);color:var(--charcoal);overflow-x:hidden;pointer-events:auto}
+/* Ensure interactive elements are clickable */
+button, a, [onclick], input, select, textarea, .size-opt, .add-cart-btn, .action-btn, .filter-btn, .show-more-btn, .btn-primary, .btn-outline, .checkout-btn, .continue-btn, .qty-btn, .remove-btn, .cart-close, .modal-close {
+  pointer-events: auto !important;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  position: relative;
+  z-index: 10000; /* Super high z-index to be safe */
+}
+/* Remove strict product-card pointer-events rules that might be breaking things */
+.product-card { 
+  pointer-events: auto; 
+  z-index: 10;
+}
+.product-card * {
+  pointer-events: auto;
+}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 3rem;display:flex;align-items:center;justify-content:space-between;height:70px;transition:all .4s ease}
+header.scrolled{background:rgba(248,247,245,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(184,174,162,.2);box-shadow:0 2px 20px rgba(34,34,34,.04)}
+header.scrolled .logo-script{
+    color:var(--charcoal);
+}
+
+header.scrolled .logo-sub{
+    color:var(--taupe);
+}
+
+header.scrolled nav a{
+    color:var(--charcoal);
+}
+
+header.scrolled .icon-btn{
+    color:var(--charcoal);
+}
+.logo-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+}
+.logo-script{
+    font-family:var(--font-script);
+    font-size:1.5rem;
+    color:var(--white);
+    line-height:1.1
+}
+
+.logo-sub{
+    font-family:var(--font-sans);
+    font-size:.45rem;
+    letter-spacing:.3em;
+    color:rgba(255,255,255,.7);
+}
+
+nav a{
+    font-family:var(--font-sans);
+    font-size:.7rem;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--white);
+}
+nav{display:flex;gap:2rem;align-items:center}
+
+nav a:hover{opacity:1;color:var(--gold)}
+.header-icons{display:flex;gap:1.2rem;align-items:center}
+.icon-btn{background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--charcoal);position:relative;opacity:.8;transition:.2s;padding:4px}
+.icon-btn:hover{opacity:1;color:var(--gold)}
+.cart-badge{position:absolute;top:-4px;right:-4px;background:var(--gold);color:var(--white);border-radius:50%;width:16px;height:16px;font-size:.55rem;display:flex;align-items:center;justify-content:center;font-family:var(--font-sans);font-weight:600}
+
+/* HERO */
+.hero{height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:var(--charcoal)}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#1a1a1a 0%,#2d2520 40%,#1a1510 100%);opacity:.95;pointer-events:none;z-index:0}
+.hero-pattern{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 50%,rgba(199,165,106,.08) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(199,165,106,.05) 0%,transparent 40%);pointer-events:none;z-index:1}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:700px;padding:0 2rem}
+.hero-eyebrow{font-family:var(--font-sans);font-size:.6rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.hero-title{font-family:var(--font-serif);font-size:clamp(2.5rem,6vw,5rem);font-weight:300;color:var(--white);line-height:1.1;margin-bottom:1rem}
+.hero-title em{font-style:italic;color:var(--gold-light)}
+.hero-tagline{font-family:var(--font-sans);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:2.5rem}
+.hero-divider{width:60px;height:1px;background:var(--gold);margin:0 auto 2.5rem}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{font-family:var(--font-sans);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;padding:.9rem 2.5rem;background:var(--gold);color:var(--charcoal);border:none;cursor:pointer;font-weight:600;transition:.3s}
+.btn-primary:hover{background:var(--gold-light)}
+.btn-outline{font-family:var(--font-sans);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;padding:.9rem 2.5rem;background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.4);cursor:pointer;font-weight:500;transition:.3s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:rgba(255,255,255,.4);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* CATEGORIES */
+.section{padding:6rem 3rem}
+.section-eyebrow{font-family:var(--font-sans);font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);text-align:center;margin-bottom:.75rem}
+.section-title{font-family:var(--font-serif);font-size:clamp(2rem,4vw,3rem);font-weight:300;text-align:center;color:var(--charcoal);margin-bottom:.5rem}
+.section-title em{font-style:italic}
+.section-sub{text-align:center;color:var(--taupe);font-size:.7rem;letter-spacing:.1em;margin-bottom:3.5rem}
+.gold-line{width:50px;height:1px;background:var(--gold);margin:1rem auto 2.5rem}
+
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.cat-card{position:relative;aspect-ratio:.75;overflow:hidden;cursor:pointer;background:var(--charcoal)}
+.cat-img{width:100%;height:100%;object-fit:cover;opacity:.6;transition:.5s;background:linear-gradient(135deg,#2d2520,#1a1a1a)}
+.cat-card:hover .cat-img{opacity:.4;transform:scale(1.05)}
+.cat-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:2rem 1.5rem;background:linear-gradient(to top,rgba(34,34,34,.8) 0%,transparent 50%);pointer-events:none}
+.cat-icon{font-size:1.5rem;color:var(--gold);margin-bottom:.75rem}
+.cat-name{font-family:var(--font-serif);font-size:1.4rem;font-weight:300;color:var(--white);margin-bottom:.3rem;font-style:italic}
+.cat-count{font-family:var(--font-sans);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.cat-bg-men{background:linear-gradient(135deg,#1a1510,#2a2015)}
+.cat-bg-women{background:linear-gradient(135deg,#1a1020,#201520)}
+.cat-bg-unisex{background:linear-gradient(135deg,#101520,#152025)}
+.cat-bg-sig{background:linear-gradient(135deg,#201508,#2a1a05)}
+
+/* BEST SELLERS */
+.bg-ivory{background:var(--ivory)}
+.bg-beige{background:var(--beige)}
+.products-grid{
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: 1fr;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 2rem;
+  -webkit-overflow-scrolling: touch;
+}
+@supports not (grid-template-columns: repeat(auto-fill, minmax(230px, 1fr))) {
+  .products-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  .products-grid .product-card {
+    flex: 1 1 230px;
+    max-width: 100%;
+  }
+}
+/* iOS Safari specific fixes */
+@supports (-webkit-touch-callout: none) {
+  .products-grid {
+    display: block;
+    column-count: 2;
+    column-gap: 2rem;
+  }
+  .products-grid .product-card {
+    display: inline-block;
+    width: 100%;
+    break-inside: avoid;
+    margin-bottom: 2rem;
+  }
+  @media (min-width: 900px) {
+    .products-grid {
+      column-count: 4;
+    }
+  }
+  @media (min-width: 1200px) {
+    .products-grid {
+      column-count: 5;
+    }
+  }
+}
+.product-card{background:var(--white);cursor:pointer;transition:.3s;position:relative;overflow:hidden;z-index:1}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(34,34,34,.08)}
+.product-img-wrap{position:relative;aspect-ratio:.9;overflow:hidden;background:#f0ece6;z-index:1}
+.product-img{width:100%;height:100%;object-fit:contain;padding:1.5rem;transition:.4s}
+.product-card:hover .product-img{transform:scale(1.05)}
+.product-actions{position:absolute;top:1rem;right:1rem;display:flex;flex-direction:column;gap:.5rem;opacity:0;transition:.3s;z-index:10}
+.product-card:hover .product-actions{opacity:1}
+.action-btn{width:36px;height:36px;background:var(--white);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:.2s;box-shadow:0 2px 8px rgba(0,0,0,.1);z-index:10}
+.action-btn:hover{background:var(--gold);color:var(--white)}
+.badge{position:absolute;top:1rem;left:1rem;background:var(--gold);color:var(--white);font-family:var(--font-sans);font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;padding:.3rem .7rem;font-weight:600;z-index:5}
+.product-info{padding:1.2rem;z-index:1}
+.product-category{font-family:var(--font-sans);font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);margin-bottom:.3rem}
+.product-name{font-family:var(--font-serif);font-size:1.05rem;font-weight:400;color:var(--charcoal);margin-bottom:.3rem;line-height:1.3;word-wrap:break-word}
+.product-stars{color:var(--gold);font-size:.75rem;margin-bottom:.5rem}
+.product-price{display:flex;align-items:baseline;gap:.5rem}
+.price-main{font-family:var(--font-serif);font-size:1.1rem;font-weight:500;color:var(--charcoal)}
+.price-unit{font-family:var(--font-sans);font-size:.55rem;color:var(--taupe);letter-spacing:.05em}
+.add-cart-btn{width:100%;margin-top:.75rem;padding:.65rem;background:var(--charcoal);color:var(--white);border:none;cursor:pointer;font-family:var(--font-sans);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:.3s;z-index:10;position:relative}
+.add-cart-btn:hover{background:var(--gold)}
+.size-opts{display:flex;gap:.5rem;margin:.5rem 0;flex-wrap:wrap;z-index:1}
+.size-opt{font-family:var(--font-sans);font-size:.55rem;padding:.3rem .6rem;border:1px solid rgba(184,174,162,.4);cursor:pointer;transition:.2s;background:none;color:var(--taupe);z-index:10;position:relative}
+.size-opt.active{background:var(--charcoal);color:var(--white);border-color:var(--charcoal)}
+
+/* FILTERS */
+.filter-bar{display:flex;gap:1rem;margin-bottom:2.5rem;flex-wrap:wrap;align-items:center}
+.filter-btn{font-family:var(--font-sans);font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;padding:.5rem 1.2rem;background:none;border:1px solid rgba(184,174,162,.4);cursor:pointer;color:var(--taupe);transition:.3s}
+.filter-btn.active,.filter-btn:hover{background:var(--charcoal);color:var(--white);border-color:var(--charcoal)}
+.search-bar{display:flex;gap:1rem;margin-bottom:2.5rem;align-items:center}
+.search-input{flex:1;max-width:320px;padding:.6rem 1rem;border:1px solid rgba(184,174,162,.4);background:var(--white);font-family:var(--font-sans);font-size:.75rem;color:var(--charcoal);outline:none}
+.search-input::placeholder{color:var(--taupe)}
+.sort-select{padding:.6rem 1rem;border:1px solid rgba(184,174,162,.4);background:var(--white);font-family:var(--font-sans);font-size:.65rem;color:var(--charcoal);cursor:pointer;outline:none}
+.results-count{font-family:var(--font-sans);font-size:.65rem;color:var(--taupe);letter-spacing:.05em}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-img-wrap{position:relative}
+.about-img{width:100%;aspect-ratio:.8;object-fit:cover;background:linear-gradient(135deg,#2d2520,#1a1a1a)}
+.about-accent{
+    border: none;
+}
+.about-content .eyebrow{font-family:var(--font-sans);font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.about-content h2{font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,2.8rem);font-weight:300;color:var(--charcoal);margin-bottom:1.5rem;line-height:1.2}
+.about-content h2 em{font-style:italic;color:var(--gold)}
+.about-content p{font-family:var(--font-sans);font-size:.75rem;line-height:1.9;color:#555;margin-bottom:1rem}
+.about-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;margin-top:2rem;padding-top:2rem;border-top:1px solid rgba(184,174,162,.3)}
+.stat-item{text-align:center}
+.stat-num{font-family:var(--font-serif);font-size:2rem;font-weight:300;color:var(--gold)}
+.stat-label{font-family:var(--font-sans);font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--taupe);margin-top:.25rem}
+
+/* WHY US */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.why-card{text-align:center;padding:2.5rem 1.5rem;border:1px solid rgba(184,174,162,.2);transition:.3s}
+.why-card:hover{border-color:var(--gold);background:var(--white)}
+.why-icon{font-size:1.8rem;color:var(--gold);margin-bottom:1.2rem}
+.why-title{font-family:var(--font-serif);font-size:1.1rem;font-weight:400;color:var(--charcoal);margin-bottom:.7rem;font-style:italic}
+.why-text{font-family:var(--font-sans);font-size:.65rem;color:var(--taupe);line-height:1.8}
+
+/* PRIVATE LABEL */
+.private-label{background:var(--charcoal);color:var(--white);padding:6rem 3rem}
+.pl-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.pl-content .eyebrow{font-family:var(--font-sans);font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.pl-content h2{font-family:var(--font-serif);font-size:clamp(2rem,3vw,2.8rem);font-weight:300;color:var(--white);margin-bottom:1.5rem;line-height:1.2}
+.pl-content h2 em{font-style:italic;color:var(--gold-light)}
+.pl-content p{font-family:var(--font-sans);font-size:.7rem;line-height:1.9;color:rgba(255,255,255,.6);margin-bottom:1.5rem}
+.pl-features{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem}
+.pl-feature{display:flex;align-items:center;gap:.75rem;font-family:var(--font-sans);font-size:.65rem;color:rgba(255,255,255,.7)}
+.pl-feature span.dot{width:6px;height:6px;background:var(--gold);border-radius:50%;flex-shrink:0}
+.pl-img{background:linear-gradient(135deg,#3d3025,#2a2015);aspect-ratio:.85;display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:1.5rem;font-style:italic;color:rgba(255,255,255,.3);border:1px solid rgba(199,165,106,.2)}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--beige);padding:6rem 3rem}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.test-card{background:var(--white);padding:2.5rem;position:relative}
+.test-quote{font-size:3rem;color:var(--gold);font-family:var(--font-serif);line-height:.5;margin-bottom:1rem;opacity:.4}
+.test-text{font-family:var(--font-serif);font-size:1rem;font-weight:300;font-style:italic;color:var(--charcoal);line-height:1.7;margin-bottom:1.5rem}
+.test-author{font-family:var(--font-sans);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--taupe)}
+.test-stars{color:var(--gold);font-size:.8rem;margin-bottom.5rem}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem}
+.contact-info .eyebrow{font-family:var(--font-sans);font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.contact-info h2{font-family:var(--font-serif);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:300;margin-bottom:1.5rem}
+.contact-info h2 em{font-style:italic}
+.contact-detail{display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;font-family:var(--font-sans);font-size:.7rem;color:var(--taupe)}
+.contact-detail span.icon{width:40px;height:40px;border:1px solid rgba(199,165,106,.3);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1rem;flex-shrink:0}
+.contact-form .form-group{margin-bottom:1.25rem}
+.contact-form label{display:block;font-family:var(--font-sans);font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--taupe);margin-bottom:.5rem}
+.contact-form input,.contact-form textarea{width:100%;padding:.75rem 1rem;border:1px solid rgba(184,174,162,.3);background:var(--white);font-family:var(--font-sans);font-size:.75rem;color:var(--charcoal);outline:none;transition:.2s}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--gold)}
+.contact-form textarea{height:120px;resize:vertical}
+
+/* CART DRAWER - EXPLICIT NO CLICK BLOCKING BY DEFAULT */
+.cart-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(34,34,34,.5);
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none !important;
+  transition:.3s;
+  display: none !important;
+}
+.cart-overlay.open{
+  opacity: 1;
+  pointer-events: all !important;
+  display: block !important;
+}
+.cart-drawer{
+  position: fixed;
+  top:0;
+  right: -420px;
+  width:420px;
+  max-width: 100vw;
+  height: 100%;
+  background: var(--white);
+  z-index: 2001;
+  transition:.4s ease;
+  display:flex;
+  flex-direction:column;
+  box-shadow:-4px 0 30px rgba(0,0,0,.1);
+}
+.cart-drawer.open{right:0}
+.cart-header{padding:2rem;border-bottom:1px solid rgba(184,174,162,.2);display:flex;align-items:center;justify-content:space-between}
+.cart-title{font-family:var(--font-serif);font-size:1.4rem;font-weight:300;font-style:italic}
+.cart-close{background:none;border:none;cursor:pointer;font-size:1.2rem;color:var(--taupe);transition:.2s}
+.cart-close:hover{color:var(--charcoal)}
+.cart-items{flex:1;overflow-y:auto;padding:1.5rem 2rem}
+.cart-item{display:flex;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(184,174,162,.15)}
+.cart-item-img{width:70px;height:80px;object-fit:contain;background:#f5f1eb;flex-shrink:0;padding:.5rem}
+.cart-item-info{flex:1}
+.cart-item-name{font-family:var(--font-serif);font-size:.9rem;font-weight:400;margin-bottom:.25rem}
+.cart-item-size{font-family:var(--font-sans);font-size:.55rem;color:var(--taupe);letter-spacing:.1em;margin-bottom:.5rem}
+.cart-item-price{font-family:var(--font-sans);font-size:.8rem;font-weight:500;color:var(--charcoal)}
+.cart-qty{display:flex;align-items:center;gap:.5rem;margin-top:.5rem}
+.qty-btn{width:24px;height:24px;background:none;border:1px solid rgba(184,174,162,.4);cursor:pointer;font-size:.8rem;display:flex;align-items:center;justify-content:center;transition:.2s}
+.qty-btn:hover{background:var(--charcoal);color:var(--white);border-color:var(--charcoal)}
+.qty-num{font-family:var(--font-sans);font-size:.75rem;min-width:24px;text-align:center}
+.remove-btn{background:none;border:none;cursor:pointer;color:var(--taupe);font-size:.8rem;transition:.2s;margin-left:auto}
+.remove-btn:hover{color:#cc3333}
+.cart-footer{padding:1.5rem 2rem;border-top:1px solid rgba(184,174,162,.2)}
+.cart-subtotal{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.cart-subtotal span:first-child{font-family:var(--font-sans);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--taupe)}
+.cart-subtotal span:last-child{font-family:var(--font-serif);font-size:1.2rem;font-weight:400}
+.checkout-btn{width:100%;padding:1rem;background:var(--charcoal);color:var(--white);border:none;cursor:pointer;font-family:var(--font-sans);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;transition:.3s;margin-bottom:.75rem}
+.checkout-btn:hover{background:var(--gold)}
+.continue-btn{width:100%;padding:.75rem;background:none;border:1px solid rgba(184,174,162,.4);cursor:pointer;font-family:var(--font-sans);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--taupe);transition:.3s}
+.continue-btn:hover{border-color:var(--charcoal);color:var(--charcoal)}
+.empty-cart{text-align:center;padding:3rem 1rem;color:var(--taupe)}
+.empty-cart .empty-icon{font-size:3rem;margin-bottom:1rem;opacity:.3}
+.empty-cart p{font-family:var(--font-serif);font-style:italic;font-size:1rem}
+
+/* SIZE SELECTOR */
+.size-opts{display:flex;gap:.5rem;margin:.5rem 0}
+.size-opt{font-family:var(--font-sans);font-size:.55rem;padding:.3rem .6rem;border:1px solid rgba(184,174,162,.4);cursor:pointer;transition:.2s;background:none;color:var(--taupe)}
+.size-opt.active{background:var(--charcoal);color:var(--white);border-color:var(--charcoal)}
+
+/* QUICK VIEW MODAL - EXPLICIT NO CLICK BLOCKING BY DEFAULT */
+.modal-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(34,34,34,.7);
+  z-index: 3000;
+  display: none !important;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none !important;
+  transition:.3s;
+  padding: 1rem;
+}
+.modal-overlay.open{
+  display: flex !important;
+  opacity: 1;
+  pointer-events: all !important;
+}
+.modal-box{background:var(--white);max-width:750px;width:100%;max-height:90vh;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;position:relative}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;cursor:pointer;font-size:1.2rem;color:var(--taupe);z-index:1;transition:.2s}
+.modal-close:hover{color:var(--charcoal)}
+.modal-img{aspect-ratio:.9;background:#f5f1eb;display:flex;align-items:center;justify-content:center}
+.modal-img img{width:80%;object-fit:contain}
+.modal-info{padding:2.5rem}
+.modal-cat{font-family:var(--font-sans);font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.modal-name{font-family:var(--font-serif);font-size:1.6rem;font-weight:300;margin-bottom:.5rem}
+.modal-price{font-family:var(--font-serif);font-size:1.3rem;margin-bottom:1rem;color:var(--charcoal)}
+.modal-desc{font-family:var(--font-sans);font-size:.7rem;color:var(--taupe);line-height:1.8;margin-bottom:1.5rem}
+.modal-label{font-family:var(--font-sans);font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--charcoal);margin-bottom:.5rem}
+.modal-add-btn{width:100%;padding:1rem;background:var(--charcoal);color:var(--white);border:none;cursor:pointer;font-family:var(--font-sans);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;transition:.3s;margin-top:1.5rem}
+.modal-add-btn:hover{background:var(--gold)}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--charcoal);color:var(--white);padding:.75rem 2rem;font-family:var(--font-sans);font-size:.65rem;letter-spacing:.1em;z-index:9999;transition:.4s;opacity:0}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* FOOTER */
+footer{background:#1a1a1a;color:rgba(255,255,255,.7);padding:4rem 3rem 2rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand .logo-script{color:var(--white);font-size:1.8rem}
+.footer-brand .logo-sub{color:var(--gold);margin-bottom:1rem}
+.footer-brand p{font-family:var(--font-sans);font-size:.65rem;line-height:1.9;color:rgba(255,255,255,.5);margin-top:1rem}
+.footer-col h4{font-family:var(--font-sans);font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem}
+.footer-col a{display:block;font-family:var(--font-sans);font-size:.65rem;color:rgba(255,255,255,.5);text-decoration:none;margin-bottom:.6rem;transition:.2s;cursor:pointer}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:2rem;display:flex;justify-content:space-between;align-items:center}
+.footer-legal{font-family:var(--font-sans);font-size:.55rem;color:rgba(255,255,255,.3)}
+.social-links{display:flex;gap:1rem}
+.social-link{width:36px;height:36px;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:rgba(255,255,255,.4);transition:.2s;cursor:pointer;text-decoration:none}
+.social-link:hover{border-color:var(--gold);color:var(--gold)}
+
+/* INSTAGRAM */
+.ig-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem}
+.ig-item{aspect-ratio:1;overflow:hidden;cursor:pointer;position:relative}
+.ig-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;transition:.3s}
+.ig-item:hover .ig-placeholder{opacity:.7;transform:scale(1.05)}
+.ig-overlay{position:absolute;inset:0;background:rgba(34,34,34,.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:.3s;color:var(--white);font-size:.8rem}
+.ig-item:hover .ig-overlay{opacity:1}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  header{padding:0 1.5rem}
+  nav{display:none}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+  /* Update iOS column count for medium screens */
+  @supports (-webkit-touch-callout: none) {
+    .products-grid {
+      column-count: 2;
+    }
+  }
+  .about-grid,.pl-grid,.contact-grid{grid-template-columns:1fr;gap:3rem}
+  .about-accent{display:none}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .test-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+  .modal-box{grid-template-columns:1fr}
+  .ig-grid{grid-template-columns:repeat(3,1fr)}
+  .section{padding:4rem 1.5rem}
+  .private-label{padding:4rem 1.5rem}
+  .footer-grid{padding:0}
+  footer{padding:3rem 1.5rem 2rem}
+  .size-opts{flex-wrap:wrap}
+}
+@media(max-width:600px){
+  header{padding:0 1rem}
+  .section{padding:3rem 1rem}
+  .private-label{padding:3rem 1rem}
+  .cat-grid{grid-template-columns:1fr 1fr;gap:1rem}
+  .products-grid{grid-template-columns:1fr;gap:1.5rem}
+  /* Update iOS column count for small screens */
+  @supports (-webkit-touch-callout: none) {
+    .products-grid {
+      column-count: 1;
+    }
+  }
+  .why-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-btns{flex-direction:column;align-items:center}
+  .hero-title{font-size:2rem}
+  .search-bar{flex-direction:column;align-items:stretch}
+  .search-input{max-width:100%}
+  .cart-drawer{width:100%;right:-100%}
+  .btn-primary, .btn-outline, .show-more-btn{padding:.8rem 2rem}
+}
+
+/* SHOW MORE */
+.show-more-wrap{text-align:center;margin-top:3rem}
+.show-more-btn{font-family:var(--font-sans);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;padding:.9rem 2.5rem;background:none;border:1px solid var(--charcoal);cursor:pointer;color:var(--charcoal);transition:.3s;font-weight:500}
+.show-more-btn:hover{background:var(--charcoal);color:var(--white)}
+
+button,
+a,
+[onclick],
+.cat-card,
+.product-card,
+.btn-primary,
+.btn-outline,
+.checkout-btn,
+.continue-btn,
+.qty-btn,
+.remove-btn {
+    pointer-events: auto !important;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+
+}
+
+.cat-overlay,
+.hero-overlay {
+    pointer-events: none;
+}
+
+
+
+/* Android touch fix */
+button,
+a,
+[onclick],
+input,
+select,
+textarea {
+    pointer-events: auto !important;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+}
+
+/* Prevent invisible layers from blocking taps */
+.overlay,
+.modal-overlay,
+.cart-overlay,
+.hero-overlay {
+    pointer-events: none !important;
+}
+
+.modal-overlay.open,
+.cart-overlay.open {
+    pointer-events: auto !important;
+}
+
+
+
+</style>
+</head>
+<body>
+
+<h2 class="sr-only">Abdullah Aftab Fragrances — Premium Perfume Oil E-Commerce</h2>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="logo-wrap">
+    <span class="logo-script">Abdullah Aftab's</span>
+    <span class="logo-sub">The Art of Perfume · Perfected</span>
+  </div>
+  <nav>
+  <a href="#hero">Home</a>
+  <a href="#catalog">Shop</a>
+  <a href="#categories">Collections</a>
+  <a href="#private-label">Private Label</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+  
+</nav>
+
+  <div class="header-icons">
+    <button class="icon-btn" onclick="toggleSearch()" title="Search">🔍</button>
+    <button class="icon-btn" onclick="openCart()" title="Cart">
+      🛒
+      <span class="cart-badge" id="cart-count">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow"> · Premium Fragrance Oils · </p>
+    <h1 class="hero-title">The Art of Perfume<br><em>Perfected</em></h1>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">Supreme Sophistication</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollToSection('catalog')">Explore Collection</button>
+      <button class="btn-outline" onclick="scrollToSection('private-label')">Request Private Label Quote</button>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <span>↓</span>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section bg-ivory" id="categories">
+  <p class="section-eyebrow">Our Collections</p>
+  <h2 class="section-title">Curated for <em>Every Soul</em></h2>
+  <div class="gold-line"></div>
+  <div class="cat-grid">
+    <div class="cat-card" onclick="filterCat('Arabic Fragrance')" style="background:linear-gradient(135deg,#1a1510,#2a2015)">
+      <div class="cat-overlay">
+        <div class="cat-icon">🕌</div>
+        <div class="cat-name">Arabic</div>
+        <div class="cat-count">196 Fragrances</div>
+      </div>
+    </div>
+    <div class="cat-card" onclick="filterCat('Fine')" style="background:linear-gradient(135deg,#1a1020,#201520)">
+      <div class="cat-overlay">
+        <div class="cat-icon">✨</div>
+        <div class="cat-name">Fine Fragrance</div>
+        <div class="cat-count">640+ Fragrances</div>
+      </div>
+    </div>
+    <div class="cat-card" onclick="filterCat('oud')" style="background:linear-gradient(135deg,#101520,#152025)">
+      <div class="cat-overlay">
+        <div class="cat-icon">🪵</div>
+        <div class="cat-name">Oud & Musk</div>
+        <div class="cat-count">Premium Accords</div>
+      </div>
+    </div>
+    <div class="cat-card" onclick="scrollToSection('private-label')" style="background:linear-gradient(135deg,#201508,#2a1a05)">
+      <div class="cat-overlay">
+        <div class="cat-icon">👑</div>
+        <div class="cat-name">Private Label</div>
+        <div class="cat-count">Custom Creations</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEST SELLERS -->
+<section class="section bg-beige" id="bestsellers">
+  <p class="section-eyebrow">Best Sellers</p>
+  <h2 class="section-title">Most <em>Coveted</em></h2>
+  <div class="gold-line"></div>
+  <div class="products-grid" id="bestsellers-grid"></div>
+</section>
+
+<!-- FULL CATALOG -->
+<section class="section bg-ivory" id="catalog">
+  <p class="section-eyebrow">Full Collection</p>
+  <h2 class="section-title">Explore Our <em>Catalog</em></h2>
+  <div class="gold-line"></div>
+  <div class="search-bar">
+    <input class="search-input" type="text" placeholder="Search fragrance by name..." id="search-input" oninput="filterProducts()">
+    <select class="sort-select" id="sort-select" onchange="filterProducts()">
+      <option value="default">Sort By</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="name-asc">Name: A–Z</option>
+    </select>
+    <span class="results-count" id="results-count"></span>
+  </div>
+  <div class="filter-bar" id="filter-bar">
+    <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+    <button class="filter-btn" onclick="setFilter('Arabic Fragrance',this)">Arabic</button>
+    <button class="filter-btn" onclick="setFilter('Fine Fragrance',this)">Fine Fragrance</button>
+    <button class="filter-btn" onclick="setFilter('oud',this)">Oud</button>
+    <button class="filter-btn" onclick="setFilter('musk',this)">Musk</button>
+    <button class="filter-btn" onclick="setFilter('rose',this)">Rose</button>
+  </div>
+  <div class="products-grid" id="catalog-grid"></div>
+  <div class="show-more-wrap" id="show-more-wrap">
+    <button class="show-more-btn" onclick="showMore()">Load More Fragrances</button>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section bg-beige" id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <div class="about-img" style="display:flex;align-items:center;justify-content:center;position:relative">
+        <img src="" style="display:none" alt="">
+        <div style="text-align:center;padding:2rem">
+          <div style="font-family:var(--font-script);font-size:3rem;color:var(--gold);margin-bottom:1rem">Abdullah Aftab's</div>
+          <div style="font-family:var(--font-sans);font-size:.6rem;letter-spacing:.3em;color:rgba(255,255,255,.4);text-transform:uppercase">Premium Perfume Oil</div>
+          <div style="margin-top:2rem;font-family:var(--font-serif);font-size:1rem;color:rgba(255,255,255,.2);font-style:italic">Concentrated Fragrance Compound</div>
+        </div>
+      </div>
+      <div class="about-accent"></div>
+    </div>
+    <div class="about-content">
+      <p class="eyebrow">Our Heritage</p>
+      <h2>Crafted with <em>Passion</em>,<br>Perfected with <em>Purpose</em></h2>
+      <p>Abdullah Aftab Fragrances is a premier fragrance house dedicated to the art of perfumery. We source the finest raw materials from France, the Middle East, and across the globe to create extraordinary scents that linger in memory.</p>
+      <p>Our premium perfume oils are laboratory-grade, alcohol-free, and long-lasting — designed for those who appreciate true olfactory artistry. Each formulation is a masterpiece, blending tradition with modern sophistication.</p>
+      <p>From classic Arabic accords to contemporary fine fragrances, our catalog of 800+ oils serves perfumers, retailers, and fragrance enthusiasts across Pakistan and beyond.</p>
+      <div class="about-stats">
+        <div class="stat-item"><div class="stat-num">800+</div><div class="stat-label">Fragrances</div></div>
+        <div class="stat-item"><div class="stat-num">24mo</div><div class="stat-label">Shelf Life</div></div>
+        <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Alcohol Free</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section bg-ivory" id="why-us">
+  <p class="section-eyebrow">Why Choose Us</p>
+  <h2 class="section-title">The <em>Difference</em> You Feel</h2>
+  <div class="gold-line"></div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🌹</div>
+      <div class="why-title">Premium Ingredients</div>
+      <div class="why-text">Sourced from the finest suppliers in France, UAE, and across the globe. Every drop reflects quality.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⏳</div>
+      <div class="why-title">Long-Lasting Formula</div>
+      <div class="why-text">Our concentrated oils are engineered to last up to 24 hours — one application, all day presence.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🧪</div>
+      <div class="why-title">Laboratory Grade</div>
+      <div class="why-text">Every batch is quality tested to ensure consistency, purity, and exceptional performance.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📦</div>
+      <div class="why-title">Elegant Packaging</div>
+      <div class="why-text">Premium aluminum containers that preserve fragrance integrity while making a statement on your shelf.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔒</div>
+      <div class="why-title">Secure Payments</div>
+      <div class="why-text">EasyPaisa, JazzCash, bank transfer, Stripe, and cash on delivery — pay your way, safely.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🚚</div>
+      <div class="why-title">Fast Nationwide Delivery</div>
+      <div class="why-text">Swift, reliable delivery across Pakistan. Your order, at your door, protected and on time.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVATE LABEL -->
+<section class="private-label" id="private-label">
+  <div class="pl-grid">
+    <div class="pl-content">
+      <p class="eyebrow">Private Label Manufacturing</p>
+      <h2>Your Brand,<br>Our <em>Mastery</em></h2>
+      <p>Create your own signature fragrance line with Abdullah Aftab's world-class private label manufacturing service. From concept to shelf, we handle everything — formula development, bottling, labeling, and packaging.</p>
+      <p>Perfect for perfume brands, retail chains, corporate gifting, and luxury events. Minimum order quantities available for startups and established businesses alike.</p>
+      <div class="pl-features">
+        <div class="pl-feature"><span class="dot"></span>Custom Formula Development</div>
+        <div class="pl-feature"><span class="dot"></span>Private Label Branding</div>
+        <div class="pl-feature"><span class="dot"></span>Premium Bottle Selection</div>
+        <div class="pl-feature"><span class="dot"></span>Custom Packaging Design</div>
+        <div class="pl-feature"><span class="dot"></span>Bulk Order Pricing</div>
+        <div class="pl-feature"><span class="dot"></span>Corporate Gifting Solutions</div>
+        <div class="pl-feature"><span class="dot"></span>Quality Certification</div>
+        <div class="pl-feature"><span class="dot"></span>Export Ready Formulations</div>
+      </div>
+      <button class="btn-primary" onclick="scrollToSection('contact')">
+    Request a  Consultation
+</button>
+    </div>
+    <div class="pl-img">
+      <div style="text-align:center">
+        <div style="font-size:3rem;margin-bottom:1rem">🧪</div>
+        <div style="font-family:var(--font-serif);font-size:1.2rem;font-style:italic;color:rgba(199,165,106,.6)">Your Fragrance,<br>Your Identity</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <p class="section-eyebrow">Client Stories</p>
+  <h2 class="section-title">Words of <em>Admiration</em></h2>
+  <div class="gold-line"></div>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-quote">"</div>
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">The Shamama fragrance oil is absolutely divine. Long-lasting, rich, and truly authentic. I've been a loyal customer for over 2 years.</p>
+      <div class="test-author">— Moeez Hassan, Hsn Architects</div>
+    </div>
+    <div class="test-card">
+      <div class="test-quote">"</div>
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">Ordered the private label package for my boutique. Abdullah Aftab delivered beyond expectations — professional, quality, and on time.</p>
+      <div class="test-author">— Adnan Haroon, Usama Electric Company</div>
+    </div>
+    <div class="test-card">
+      <div class="test-quote">"</div>
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">The Aventus Creed dupe is indistinguishable from the original. At a fraction of the price. Truly the art of perfume, perfected.</p>
+      <div class="test-author">— Hamza A., Islamabad</div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="section bg-ivory" id="instagram">
+  <p class="section-eyebrow">Follow Our Journey</p>
+  <h2 class="section-title">@abdullah_aftab_<em>fragrances</em></h2>
+  <div class="gold-line"></div>
+  <div class="ig-grid">
+    <div class="ig-item" onclick="window.open('https://www.instagram.com/abdullah_aftab_fragrances','_blank')">
+      <div class="ig-placeholder" style="background:#1a1510;font-size:2rem">🧴</div>
+      <div class="ig-overlay">📸 View</div>
+    </div>
+    <div class="ig-item" onclick="window.open('https://www.instagram.com/abdullah_aftab_fragrances','_blank')">
+      <div class="ig-placeholder" style="background:#201520;font-size:2rem">🌹</div>
+      <div class="ig-overlay">📸 View</div>
+    </div>
+    <div class="ig-item" onclick="window.open('https://www.instagram.com/abdullah_aftab_fragrances','_blank')">
+      <div class="ig-placeholder" style="background:#1a1a1a;font-size:2rem">✨</div>
+      <div class="ig-overlay">📸 View</div>
+    </div>
+    <div class="ig-item" onclick="window.open('https://www.instagram.com/abdullah_aftab_fragrances','_blank')">
+      <div class="ig-placeholder" style="background:#201508;font-size:2rem">🪵</div>
+      <div class="ig-overlay">📸 View</div>
+    </div>
+    <div class="ig-item" onclick="window.open('https://www.instagram.com/abdullah_aftab_fragrances','_blank')">
+      <div class="ig-placeholder" style="background:#152025;font-size:2rem">👑</div>
+      <div class="ig-overlay">📸 View</div>
+    </div>
+    <div class="ig-item" onclick="window.open('https://www.instagram.com/abdullah_aftab_fragrances','_blank')">
+      <div class="ig-placeholder" style="background:#2a2015;font-size:2rem">💫</div>
+      <div class="ig-overlay">📸 View</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section bg-beige" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p class="eyebrow">Get In Touch</p>
+      <h2>Let's Create Something <em>Extraordinary</em></h2>
+      <div class="gold-line" style="margin:1.5rem 0;text-align:left"></div>
+      <div class="contact-detail">
+        <span class="icon">📞</span>
+        <div><strong>0333 4881903</strong><br>Mon–Sat, 9am–7pm PKT</div>
+      </div>
+      <div class="contact-detail">
+        <span class="icon">✉️</span>
+        <div><a href="mailto:sales@abdullahaftab.com" style="color:inherit;text-decoration:none">sales@abdullahaftab.com</a></div>
+      </div>
+      <div class="contact-detail">
+        <span class="icon">📍</span>
+        <div>Lahore, Punjab, Pakistan</div>
+      </div>
+      <div class="contact-detail">
+        <span class="icon">🌐</span>
+        <div><a href="https://www.abdullahaftab.com" style="color:inherit;text-decoration:none">www.abdullahaftab.com</a></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="0300 0000000">
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your fragrance needs, private label inquiry, or wholesale requirements..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%" onclick="submitForm()">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-script">Abdullah Aftab's</div>
+      <div class="logo-sub">fragrances</div>
+      <p>Premium concentrated fragrance oils for discerning connoisseurs. The art of perfume, perfected in every drop.</p>
+      <div class="social-links" style="margin-top:1.5rem">
+        <a class="social-link" onclick="window.open('https://www.instagram.com/abdullah_aftab_fragrances','_blank')">📸</a>
+        <a class="social-link">📘</a>
+        <a class="social-link">🐦</a>
+        <a class="social-link">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a onclick="filterCat('Arabic Fragrance')">Arabic Fragrances</a>
+      <a onclick="filterCat('Fine Fragrance')">Fine Fragrances</a>
+      <a onclick="scrollToSection('bestsellers')">Best Sellers</a>
+      <a onclick="scrollToSection('private-label')">Private Label</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a onclick="scrollToSection('about')">About Us</a>
+      <a onclick="scrollToSection('contact')">Contact</a>
+      <a>Wholesale</a>
+      <a>Careers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Policies</h4>
+      <a>Privacy Policy</a>
+      <a>Return Policy</a>
+      <a>Shipping Info</a>
+      <a>Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-legal">© 2026 Abdullah Aftab Fragrances. All rights reserved. · Lahore, Pakistan</span>
+    <span class="footer-legal">EasyPaisa  · Bank Transfer · COD</span>
+  </div>
+</footer>
+
+<!-- CART OVERLAY & DRAWER -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header">
+    <span class="cart-title">Your Cart</span>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer" id="cart-footer"></div>
+</div>  
+
+
+
+
+
+
+
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box" id="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-img" id="modal-img"></div>
+    <div class="modal-info" id="modal-info"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+
+
+
+
+
+const PRODUCTS = [
+  {id:1,code:'AR-09040',name:'Afshan',category:'Arabic Fragrance',per_kg:10857,price_500:5429,price_250:3257,price_25:326,stars:4.8,badge:'Popular',urdu:'افشاں',notes:'Floral · Musk · Amber'},
+  {id:2,code:'AR-10907A',name:'Ajaeeb',category:'Arabic Fragrance',per_kg:13910,price_500:6955,price_250:4173,price_25:417,stars:4.9,badge:'Best Seller',urdu:'عجائب',notes:'Oriental · Spice · Wood'},
+  {id:3,code:'AR-08856',name:'Hayatee',category:'Arabic Fragrance',per_kg:31969,price_500:15985,price_250:9591,price_25:959,stars:5.0,badge:'Luxury',urdu:'حیاتی',notes:'Oud · Rose · Saffron'},
+  {id:4,code:'AR-08871',name:'Shamama',category:'Arabic Fragrance',per_kg:111470,price_500:55735,price_250:33441,price_25:3344,stars:5.0,badge:'Signature',urdu:'شماما',notes:'Shamama · Amber · Musk'},
+  {id:5,code:'AR-08865',name:'Oudh',category:'Arabic Fragrance',per_kg:54600,price_500:27300,price_250:16380,price_25:1638,stars:4.9,badge:'Premium',urdu:'عود',notes:'Pure Oud · Smoky · Deep'},
+  {id:6,code:'AR-09318A',name:'Purple Wood',category:'Arabic Fragrance',per_kg:86751,price_500:43376,price_250:26025,price_25:2603,stars:4.8,badge:'Exotic',urdu:'ووڈ پرپل',notes:'Oud · Purple Iris · Amber'},
+  {id:7,code:'AR-08835',name:'Musk Silk',category:'Arabic Fragrance',per_kg:65933,price_500:32967,price_250:19780,price_25:1978,stars:4.9,badge:'Best Seller',urdu:'سلک مسک',notes:'Silk Musk · Powder · Sensual'},
+  {id:8,code:'AR-09360D',name:'Dirham',category:'Arabic Fragrance',per_kg:20645,price_500:10323,price_250:6194,price_25:619,stars:4.7,urdu:'درہم',notes:'Citrus · Wood · Musk'},
+  {id:9,code:'AR-10010B',name:'Leather Oudh',category:'Arabic Fragrance',per_kg:45900,price_500:22950,price_250:13770,price_25:1377,stars:4.8,badge:'Luxury',urdu:'عود لیدر',notes:'Leather · Oud · Smoky'},
+  {id:10,code:'AR-08868',name:'Sabeel',category:'Arabic Fragrance',per_kg:50480,price_500:25240,price_250:15144,price_25:1514,stars:4.9,urdu:'سبیل',notes:'Fresh · Aquatic · Clean'},
+  {id:11,code:'AR-08869',name:'Safa',category:'Arabic Fragrance',per_kg:28679,price_500:14340,price_250:8604,price_25:860,stars:4.6,urdu:'صفا',notes:'Floral · Green · Pure'},
+  {id:12,code:'FF-12972C',name:'Aventus Creed',category:'Fine Fragrance',per_kg:27839,price_500:13920,price_250:8352,price_25:835,stars:5.0,badge:'Best Seller',notes:'Birch · Patchouli · Ambergris'},
+  {id:13,code:'FF-09834B',name:'Aventus Creed',category:'Fine Fragrance',per_kg:26304,price_500:13152,price_250:7891,price_25:789,stars:4.9,notes:'Smoky · Fruity · Musky'},
+  {id:14,code:'FF-10793C',name:'Bleu de Chanel',category:'Fine Fragrance',per_kg:27958,price_500:13979,price_250:8387,price_25:839,stars:4.9,badge:'Popular',notes:'Citrus · Aromatic · Woody'},
+  {id:15,code:'FF-09891A',name:'Jadore',category:'Fine Fragrance',per_kg:22145,price_500:11073,price_250:6644,price_25:664,stars:4.8,notes:'Floral · Ylang · Rose'},
+  {id:16,code:'FF-11191A',name:'Sauvage C.Dior',category:'Fine Fragrance',per_kg:22582,price_500:11291,price_250:6775,price_25:677,stars:4.9,badge:'Best Seller',notes:'Fresh · Spicy · Ambroxan'},
+  {id:17,code:'FF-09973A',name:'Aventus Creed Premium',category:'Fine Fragrance',per_kg:52099,price_500:26050,price_250:15630,price_25:1563,stars:5.0,badge:'Premium',notes:'Premium · Oakmoss · Bergamot'},
+  {id:18,code:'AR-08873',name:'Sultan',category:'Arabic Fragrance',per_kg:59873,price_500:29937,price_250:17962,price_25:1796,stars:4.9,badge:'Luxury',urdu:'سلطان',notes:'Royal · Oud · Amber'},
+  {id:19,code:'AR-08876',name:'Shahi Shamama',category:'Arabic Fragrance',per_kg:70424,price_500:35212,price_250:21127,price_25:2113,stars:5.0,badge:'Signature',urdu:'شماما شاہی',notes:'Royal Shamama · Oud · Amber'},
+  {id:20,code:'FF-00085',name:'Good Girl Carolina',category:'Fine Fragrance',per_kg:57509,price_500:28755,price_250:17253,price_25:1725,stars:4.8,badge:'Luxury',notes:'Tuberose · Cocoa · Sandalwood'},
+  {id:21,code:'FF-11461A',name:'Mon Paris YSL',category:'Fine Fragrance',per_kg:42512,price_500:21256,price_250:12754,price_25:1275,stars:4.8,notes:'Raspberry · Patchouli · Musk'},
+  {id:22,code:'AR-09976A',name:'Sandaliya',category:'Arabic Fragrance',per_kg:31927,price_500:15964,price_250:9578,price_25:958,stars:4.7,notes:'Sandalwood · Rose · Musk'},
+  {id:23,code:'AR-09829A',name:'Oudh Gold',category:'Arabic Fragrance',per_kg:67176,price_500:33588,price_250:20153,price_25:2015,stars:5.0,badge:'Luxury',urdu:'گولڈ عود',notes:'Gold Oud · Saffron · Amber'},
+  {id:24,code:'FF-11462A',name:'Aventus For Her',category:'Fine Fragrance',per_kg:47105,price_500:23553,price_250:14132,price_25:1413,stars:4.9,badge:'Premium',notes:'Calabrian Bergamot · Rose · Musk'},
+];
+
+const SIZES = ['25 gm','50 gm','100 gm','250 gm','500 gm','1 kg'];
+let cart = [];
+let activeFilter = 'all';
+let catalogPage = 8;
+let searchTerm = '';
+let sortBy = 'default';
+
+function getPriceBySize(p, size) {
+  if(size === '25 gm') return p.price_25;
+  if(size === '50 gm') return Math.round(p.price_25 * 2);
+  if(size === '100 gm') return Math.round(p.price_25 * 4);
+  if(size === '250 gm') return p.price_250;
+  if(size === '500 gm') return p.price_500;
+  if(size === '1 kg') return p.per_kg;
+  return p.price_25;
+}
+
+function formatPrice(n) {
+  if(!n || n===0) return 'N/A';
+  return 'Rs ' + Math.round(n).toLocaleString();
+}
+
+function getBottleImg() {
+  return `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#f0ece6">
+    <div style="text-align:center;padding:1rem">
+      <div style="font-size:4rem;margin-bottom:.5rem">🧴</div>
+      <div style="font-family:var(--font-script);font-size:.8rem;color:var(--taupe)">Abdullah Aftab's</div>
+    </div>
+  </div>`;
+}
+
+function renderProductCard(p, showBadge=true) {
+  const badge = showBadge && p.badge ? `<div class="badge">${p.badge}</div>` : '';
+  const stars = '★'.repeat(Math.floor(p.stars)) + (p.stars%1>.4?'½':'');
+  return `<div class="product-card" id="pc-${p.id}" data-selected-size="25 gm">
+    <div class="product-img-wrap">
+      ${getBottleImg()}
+      ${badge}
+      <div class="product-actions">
+        <button class="action-btn" title="Wishlist" onclick="addWishlist(${p.id}); return false;">♡</button>
+        <button class="action-btn" title="Quick View" onclick="openModal(${p.id}); return false;">👁</button>
+      </div>
+    </div>
+    <div class="product-info">
+      <div class="product-category">${p.category}</div>
+      <div class="product-name">${p.name}${p.urdu?` <span style="font-family:var(--font-serif);color:var(--taupe);font-size:.85rem">${p.urdu}</span>`:''}</div>
+      <div class="product-stars">${stars} <span style="font-family:var(--font-sans);font-size:.55rem;color:var(--taupe)">(${p.stars})</span></div>
+      <div class="product-price">
+        <span class="price-main">${formatPrice(getPriceBySize(p,'25 gm'))}</span>
+        <span class="price-unit">/ 25gm</span>
+      </div>
+      <div style="margin-top:.5rem">
+        <div class="size-opts" id="sizes-${p.id}">
+          ${SIZES.map((s,i)=>`<button class="size-opt${i===0?' active':''}" onclick="selectSize(${p.id},'${s}',this); return false;">${s}</button>`).join('')}
+        </div>
+      </div>
+      <button class="add-cart-btn" onclick="addToCart(${p.id}); return false;">Add to Cart</button>
+    </div>
+  </div>`;
+}
+
+function selectSize(pid, size, btn) {
+  const card = document.getElementById('pc-'+pid);
+  if(!card) return;
+  card.querySelectorAll('.size-opt').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const priceEl = card.querySelector('.price-main');
+  const unitEl = card.querySelector('.price-unit');
+  const p = PRODUCTS.find(x=>x.id===pid);
+  if(p && priceEl) {
+    priceEl.textContent = formatPrice(getPriceBySize(p, size));
+    unitEl.textContent = '/ '+size;
+  }
+  // Store selected size on card element
+  card.dataset.selectedSize = size;
+}
+
+function getFilteredProducts() {
+  let list = [...PRODUCTS];
+  if(activeFilter !== 'all') {
+    if(activeFilter === 'oud') list = list.filter(p=>p.name.toLowerCase().includes('oud')||p.notes&&p.notes.toLowerCase().includes('oud'));
+    else if(activeFilter === 'musk') list = list.filter(p=>p.name.toLowerCase().includes('musk')||p.notes&&p.notes.toLowerCase().includes('musk'));
+    else if(activeFilter === 'rose') list = list.filter(p=>p.name.toLowerCase().includes('rose')||p.notes&&p.notes.toLowerCase().includes('rose'));
+    else list = list.filter(p=>p.category.includes(activeFilter));
+  }
+  if(searchTerm) list = list.filter(p=>p.name.toLowerCase().includes(searchTerm)||p.category.toLowerCase().includes(searchTerm)||(p.urdu&&p.urdu.includes(searchTerm)));
+  if(sortBy==='price-asc') list.sort((a,b)=>a.price_25-b.price_25);
+  else if(sortBy==='price-desc') list.sort((a,b)=>b.price_25-a.price_25);
+  else if(sortBy==='name-asc') list.sort((a,b)=>a.name.localeCompare(b.name));
+  return list;
+}
+
+function renderBestSellers() {
+  const g = document.getElementById('bestsellers-grid');
+  if(!g) return;
+  const bs = PRODUCTS.filter(p=>p.badge==='Best Seller'||p.badge==='Signature'||p.badge==='Luxury').slice(0,8);
+  g.innerHTML = bs.map(p=>renderProductCard(p)).join('');
+}
+
+function renderCatalog() {
+  const g = document.getElementById('catalog-grid');
+  if(!g) return;
+  const list = getFilteredProducts();
+  const shown = list.slice(0, catalogPage);
+  g.innerHTML = shown.map(p=>renderProductCard(p)).join('');
+  const cnt = document.getElementById('results-count');
+  if(cnt) cnt.textContent = `${list.length} fragrances`;
+  const smw = document.getElementById('show-more-wrap');
+  if(smw) smw.style.display = list.length > catalogPage ? 'block' : 'none';
+}
+
+function showMore() {
+  catalogPage += 8;
+  renderCatalog();
+  // Trigger iOS fix after rendering
+  if (isIOS) {
+    document.querySelectorAll('.products-grid').forEach(grid => {
+      grid.style.display = 'none';
+      requestAnimationFrame(() => {
+        grid.style.display = '';
+      });
+    });
+  }
+}
+
+function triggerIOSFix() {
+  if (isIOS) {
+    document.querySelectorAll('.products-grid').forEach(grid => {
+      grid.style.display = 'none';
+      requestAnimationFrame(() => {
+        grid.style.display = '';
+      });
+    });
+  }
+}
+
+function setFilter(f, btn) {
+  activeFilter = f;
+  catalogPage = 8;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderCatalog();
+  triggerIOSFix();
+}
+
+function filterCat(cat) {
+  activeFilter = cat;
+  catalogPage = 8;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.filter-btn')&&document.querySelector('.filter-btn').classList.remove('active');
+  scrollToSection('catalog');
+  setTimeout(() => {
+    renderCatalog();
+    triggerIOSFix();
+  }, 300);
+}
+
+function filterProducts() {
+  searchTerm = document.getElementById('search-input').value.toLowerCase();
+  sortBy = document.getElementById('sort-select').value;
+  catalogPage = 8;
+  renderCatalog();
+  triggerIOSFix();
+}
+
+function addToCart(pid, size) {
+  // Check if we're in the modal
+  const modalSizes = document.getElementById('modal-sizes');
+  const modalPid = modalSizes && modalSizes.dataset.modalPid;
+  let selectedSize;
+  
+  if (modalPid && parseInt(modalPid) === pid) {
+    // Use modal's selected size
+    selectedSize = size || modalSizes.dataset.selectedSize || '25 gm';
+  } else {
+    // Use product card's selected size
+    const card = document.getElementById('pc-'+pid);
+    selectedSize = size || (card && card.dataset.selectedSize) || '25 gm';
+  }
+  
+  const p = PRODUCTS.find(x=>x.id===pid);
+  if(!p) return;
+  const price = getPriceBySize(p, selectedSize);
+  const key = pid+'-'+selectedSize;
+  const existing = cart.find(c=>c.key===key);
+  if(existing) existing.qty++;
+  else cart.push({key, pid, name:p.name, size: selectedSize, price, qty:1});
+  updateCartCount();
+  showToast(`${p.name} (${selectedSize}) added to cart`);
+}
+
+function updateCartCount() {
+  const cnt = cart.reduce((s,c)=>s+c.qty,0);
+  const el = document.getElementById('cart-count');
+  if(el) el.textContent = cnt;
+}
+
+function openCart() {
+  const overlay = document.getElementById('cart-overlay');
+  const drawer = document.getElementById('cart-drawer');
+  overlay.classList.add('open');
+  drawer.classList.add('open');
+  renderCartItems();
+}
+
+function closeCart() {
+  const overlay = document.getElementById('cart-overlay');
+  const drawer = document.getElementById('cart-drawer');
+  overlay.classList.remove('open');
+  drawer.classList.remove('open');
+}
+
+
+
+function checkout() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+    window.location.href = "checkout.html";
+}
+
+
+function renderCartItems() {
+  const el = document.getElementById('cart-items');
+  const footer = document.getElementById('cart-footer');
+  if(!el) return;
+  if(cart.length===0) {
+    el.innerHTML=`<div class="empty-cart"><div class="empty-icon">🛒</div><p>Your cart is empty</p></div>`;
+    footer.innerHTML='';
+    return;
+  }
+  el.innerHTML = cart.map(c=>`<div class="cart-item">
+    <div class="cart-item-img">${getBottleImg()}</div>
+    <div class="cart-item-info">
+      <div class="cart-item-name">${c.name}</div>
+      <div class="cart-item-size">${c.size}</div>
+      <div class="cart-item-price">${formatPrice(c.price)}</div>
+      <div class="cart-qty">
+        <button class="qty-btn" onclick="changeQty('${c.key}',-1)">−</button>
+        <span class="qty-num">${c.qty}</span>
+        <button class="qty-btn" onclick="changeQty('${c.key}',1)">+</button>
+        <button class="remove-btn" onclick="removeFromCart('${c.key}')">🗑</button>
+      </div>
+    </div>
+  </div>`).join('');
+  const total = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  footer.innerHTML=`
+    <div class="cart-subtotal"><span>Subtotal</span><span>${formatPrice(total)}</span></div>
+    <div style="font-family:var(--font-sans);font-size:.55rem;color:var(--taupe);margin-bottom:1rem;text-align:center">Shipping calculated at checkout</div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+    <button class="continue-btn" onclick="closeCart()">Continue Shopping</button>`;
+}
+
+function changeQty(key, delta) {
+  const item = cart.find(c=>c.key===key);
+  if(!item) return;
+  item.qty = Math.max(0, item.qty + delta);
+  if(item.qty===0) cart = cart.filter(c=>c.key!==key);
+  updateCartCount();
+  renderCartItems();
+}
+
+function removeFromCart(key) {
+  cart = cart.filter(c=>c.key!==key);
+  updateCartCount();
+  renderCartItems();
+}
+
+
+function openModal(pid) {
+  const p = PRODUCTS.find(x=>x.id===pid);
+  if(!p) return;
+  document.getElementById('modal-img').innerHTML=getBottleImg();
+  document.getElementById('modal-info').innerHTML=`
+    <div class="modal-cat">${p.category}${p.urdu?' · '+p.urdu:''}</div>
+    <div class="modal-name">${p.name}</div>
+    <div class="modal-price">${formatPrice(p.price_25)} <span style="font-family:var(--font-sans);font-size:.65rem;color:var(--taupe)">/ 25gm</span></div>
+    <div class="modal-desc">A masterfully crafted fragrance oil. Notes: ${p.notes||'Oriental · Floral · Musky'}. Premium concentrated formula, alcohol-free, long-lasting up to 24 hours.</div>
+    <div class="modal-label">Code: ${p.code}</div>
+    <div class="modal-label" style="margin-top:.75rem">Select Size</div>
+    <div class="size-opts" id="modal-sizes" data-selected-size="25 gm">
+      ${SIZES.map((s,i)=>`<button class="size-opt${i===0?' active':''}" onclick="selectModalSize(${p.id},'${s}',this); return false;">${s}</button>`).join('')}
+    </div>
+    <div id="modal-price-display" style="font-family:var(--font-serif);font-size:1.2rem;margin-top:.75rem">${formatPrice(p.price_25)}</div>
+    <button class="modal-add-btn" id="modal-add-btn" onclick="addToCart(${p.id});showToast('Added to cart!'); return false;">Add to Cart</button>
+    ${p.stars?`<div style="color:var(--gold);margin-top:.75rem;font-size:.8rem">${'★'.repeat(Math.floor(p.stars))} <span style="font-family:var(--font-sans);font-size:.55rem;color:var(--taupe)">${p.stars}/5.0</span></div>`:''}`;
+  document.getElementById('modal-overlay').classList.add('open');
+  window._modalPid = pid;
+  // Store modal pid so we know which product is selected
+  document.getElementById('modal-sizes').dataset.modalPid = pid;
+}
+
+function selectModalSize(pid, size, btn) {
+  const modalSizes = document.getElementById('modal-sizes');
+  modalSizes.querySelectorAll('.size-opt').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const p = PRODUCTS.find(x=>x.id===pid);
+  if(p) {
+    const pd = document.getElementById('modal-price-display');
+    if(pd) pd.textContent = formatPrice(getPriceBySize(p, size));
+    // Store selected size on modal sizes container
+    modalSizes.dataset.selectedSize = size;
+    modalSizes.dataset.modalPid = pid;
+  }
+}
+
+function closeModal(e) {
+  if(!e || e.target===document.getElementById('modal-overlay') || !e.target) {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+}
+
+function addWishlist(pid) {
+  const p = PRODUCTS.find(x=>x.id===pid);
+  if(p) showToast(`${p.name} added to wishlist ♡`);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+function submitForm() {
+  showToast('Message sent! We will contact you within 24 hours.');
+}
+
+function toggleSearch() {
+  const si = document.getElementById('search-input');
+
+  scrollToSection('catalog');
+
+  setTimeout(() => {
+    if (si) si.focus();
+  }, 400);
+}
+
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if(el) {
+    el.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  }
+}
+window.addEventListener('scroll',()=>{
+  const h = document.getElementById('header');
+  if(h) h.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+renderBestSellers();
+renderCatalog();
+
+// Fix for iOS Safari rendering
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+if (isIOS) {
+  // Force repaint
+  document.querySelectorAll('.products-grid').forEach(grid => {
+    grid.style.display = 'none';
+    requestAnimationFrame(() => {
+      grid.style.display = '';
+    });
+  });
+}
+
+// Force-close all overlays on page load - critical fix!
+document.getElementById('modal-overlay').classList.remove('open');
+document.getElementById('cart-overlay').classList.remove('open');
+document.getElementById('cart-drawer').classList.remove('open');
+
+document.addEventListener(
+    "touchstart",
+    function () {},
+    { passive: true }
+);
+
+
+window.onerror = function(msg, url, line) {
+    alert("JS Error:\n" + msg + "\nLine: " + line);
+};
+</script>
+</body>
+</html>
